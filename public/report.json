@@ -1,0 +1,278 @@
+{
+  "id": "recorded-live-example",
+  "question": "How do solar panels and battery storage supply electricity?",
+  "claims": [
+    {
+      "text": "Solar photovoltaic panels convert sunlight into electricity.",
+      "evidence_id": "af991ebe65eae6863b3c",
+      "quote": "Solar photovoltaic panels convert sunlight into electricity."
+    },
+    {
+      "text": "Due to fundamental temporal mismatches between renewable energy generation and demand load, a long-duration energy storage system is required to power Prince Edward Island\u2019s (PEI) electricity system exclusively from on-island wind and solar resources.",
+      "evidence_id": "02b4fae969e3d29c1e4e",
+      "quote": "Due to fundamental temporal mismatches between renewable energy generation and demand load, a long-duration energy storage system is required to power Prince Edward Island\u2019s (PEI) electricity system exclusively from on-island wind and solar resources."
+    },
+    {
+      "text": "To explore alternative storage technologies this comparative study utilizes the established hybrid optimization model for multiple energy resources (HOMER) techno-economic modeling tool to perform an application-based high-level comparison of an efficient but costly lithium battery technology solution with a much less efficient but lower-cost thermal-storage with steam-turbine concept; both capable of enabling a 100% wind and solar powered electricity supply for the island.",
+      "evidence_id": "02b4fae969e3d29c1e4e",
+      "quote": "To explore alternative storage technologies this comparative study utilizes the established hybrid optimization model for multiple energy resources (HOMER) techno-economic modeling tool to perform an application-based high-level comparison of an efficient but costly lithium battery technology solution with a much less efficient but lower-cost thermal-storage with steam-turbine concept; both capable of enabling a 100% wind and solar powered electricity supply for the island."
+    }
+  ],
+  "sources": [
+    {
+      "id": "af991ebe65eae6863b3c",
+      "title": "solar.txt",
+      "url": "document:solar.txt",
+      "score": 0.1333,
+      "coverage": 1.0,
+      "reliability": {
+        "origin": "uploaded_document",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747057,
+        "metadata_completeness": 0.5,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    },
+    {
+      "id": "02b4fae969e3d29c1e4e",
+      "title": "Initial Comparison of Lithium Battery and High-Temperature Thermal-Turbine Electricity Storage for 100% Wind and Solar Electricity Supply on Prince Edward Island",
+      "url": "https://doi.org/10.3390/en11123470",
+      "provider": "Crossref",
+      "publisher": "MDPI AG",
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            12,
+            11
+          ]
+        ]
+      },
+      "coverage": 0.8333333333333334,
+      "score": 0.08333333333333334,
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.7470589,
+        "metadata_completeness": 1.0,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    },
+    {
+      "id": "90f0e8d7b3d1911fdbac",
+      "title": "Simulation Analysis of Electricity Demand and Supply in Japanese Communities Focusing on Solar PV, Battery Storage, and Electricity Trading",
+      "url": "https://doi.org/10.3390/en16135137",
+      "provider": "Crossref",
+      "publisher": "MDPI AG",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            7,
+            3
+          ]
+        ]
+      },
+      "coverage": 0.8333333333333334,
+      "score": 0.08333333333333334,
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.74706,
+        "metadata_completeness": 1.0,
+        "basis": "Source provenance retained; authority and freshness require verification."
+      }
+    },
+    {
+      "id": "afd991a3c60cae919e6d",
+      "title": "How Many km2 of Solar Panels in Spain and how much battery backup would it take to power Germany",
+      "url": "https://doi.org/10.2139/ssrn.3730155",
+      "provider": "Crossref",
+      "publisher": "Elsevier BV",
+      "published": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "coverage": 0.7142857142857143,
+      "score": 0.07142857142857144,
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747061,
+        "metadata_completeness": 1.0,
+        "basis": "Source provenance retained; authority and freshness require verification."
+      }
+    },
+    {
+      "id": "64a5338c69d3658c2d89",
+      "title": "Solar panel",
+      "url": "https://en.wikipedia.org/?curid=3507365",
+      "coverage": 0.6666666666666666,
+      "score": 0.06666666666666667,
+      "provider": "Wikipedia",
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747062,
+        "metadata_completeness": 0.5,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    },
+    {
+      "id": "628ff0d5f0ffa40b3839",
+      "title": "Solar power in the United Kingdom",
+      "url": "https://en.wikipedia.org/?curid=11634792",
+      "coverage": 0.5,
+      "score": 0.05,
+      "provider": "Wikipedia",
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747063,
+        "metadata_completeness": 0.5,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    },
+    {
+      "id": "2fc42c3f460f32b08c25",
+      "title": "Solar power",
+      "url": "https://en.wikipedia.org/?curid=13690575",
+      "coverage": 0.42857142857142855,
+      "score": 0.04285714285714286,
+      "provider": "Wikipedia",
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747064,
+        "metadata_completeness": 0.5,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    },
+    {
+      "id": "8bc1dc5bbeebe8f5bef2",
+      "title": "A Pareto Multiobjective Optimization Power Dispatch for Rural and Urban AC Microgrids with Photovoltaic Panels and Battery Energy Storage Systems",
+      "url": "https://doi.org/10.3390/electricity6040068",
+      "provider": "Crossref",
+      "publisher": "MDPI AG",
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            30
+          ]
+        ]
+      },
+      "coverage": 0.3333333333333333,
+      "score": 0.03333333333333333,
+      "reliability": {
+        "origin": "external_source",
+        "assessment": "unverified",
+        "retrieved_at": 1796787252.747064,
+        "metadata_completeness": 1.0,
+        "basis": "No clear indication of the source's authority or freshness",
+        "method": "model_assessment_not_independent_verification"
+      }
+    }
+  ],
+  "recommendation": "Review the cited evidence and limitations before deciding.",
+  "status": "completed",
+  "limitations": [
+    "No clear instruction on how to evaluate the evidence",
+    "Sources may be incomplete, outdated, or contradictory. Quotation support does not establish source truth."
+  ],
+  "trace": [
+    {
+      "step": "Researcher",
+      "model": "llama3.2:3b",
+      "latency_ms": 182,
+      "tokens": 117,
+      "success": true
+    },
+    {
+      "step": "document_search",
+      "latency_ms": 74,
+      "success": true,
+      "result_count": 1
+    },
+    {
+      "step": "document_search",
+      "latency_ms": 19,
+      "success": true,
+      "result_count": 1
+    },
+    {
+      "step": "web_search",
+      "latency_ms": 751,
+      "success": true,
+      "result_count": 3
+    },
+    {
+      "step": "web_search",
+      "latency_ms": 883,
+      "success": true,
+      "result_count": 2
+    },
+    {
+      "step": "external_api",
+      "latency_ms": 1635,
+      "success": true,
+      "result_count": 3
+    },
+    {
+      "step": "external_api",
+      "latency_ms": 1779,
+      "success": true,
+      "result_count": 3
+    },
+    {
+      "step": "Analyst",
+      "model": "llama3.2:3b",
+      "latency_ms": 1696,
+      "tokens": 2538,
+      "success": true
+    },
+    {
+      "step": "Critic",
+      "model": "llama3.2:3b",
+      "attempt": 1,
+      "latency_ms": 6009,
+      "success": false,
+      "error": "ReadTimeout"
+    },
+    {
+      "step": "Critic",
+      "model": "llama3.2:3b",
+      "latency_ms": 4483,
+      "tokens": 3944,
+      "success": true
+    },
+    {
+      "step": "Report Generator",
+      "model": "llama3.2:3b",
+      "latency_ms": 367,
+      "tokens": 434,
+      "success": true
+    }
+  ],
+  "mode": "ollama",
+  "evaluation": {
+    "citation_validity": 1.0,
+    "source_diversity": 2,
+    "response_quality": "grounded_with_limitations",
+    "retrieval_relevance": 0.6636904761904763,
+    "evidence_count": 3,
+    "method": "Exact quotation grounding plus model critic; not independent truth verification"
+  },
+  "latency_ms": 14533,
+  "http_elapsed_ms": 14542,
+  "publication_note": "Recorded live Ollama run on December 9, 2026. This public walkthrough does not run new model inference."
+}

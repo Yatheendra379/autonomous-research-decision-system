@@ -1,0 +1,29 @@
+Loom walkthrough script — approximately 2½ to 3 minutes at a steady pace
+
+Before recording: hide the .env file and keep API-key and reviewer-key fields out of the recording. Show the Firebase walkthrough, then the local app or VS Code if desired. Bracketed lines below are screen directions, not narration.
+
+[Show the Firebase walkthrough home page]
+
+Hi, I’m Yatheendra. This is my Autonomous Multi-Agent Research and Decision System. It is designed to research a question, retrieve evidence from multiple sources, and produce a structured report with citations and clear limitations.
+
+The system uses local Llama models through Ollama. It has four specialized agents: Researcher, Analyst, Critic, and Report Generator. The Researcher plans focused searches. The Analyst selects relevant evidence. The Critic reviews relevance and available source information. Finally, the Report Generator organizes the verified findings for review.
+
+[Scroll to the recorded report and open Findings]
+
+This public Firebase page is a clearly labeled walkthrough of a recorded live run. New research runs in the local application, rather than on Firebase Hosting.
+
+In this example, the question asks how solar panels and battery storage supply electricity. The system retrieves evidence from uploaded documents, Wikipedia, and scholarly abstracts through Crossref. Each finding is connected to its source so the reader can inspect the supporting material.
+
+[Open Sources, then Agent trace]
+
+For uploaded documents, the retrieval pipeline combines BM25 keyword search with neural embedding similarity. It merges the rankings and applies a lexical reranking step. Long documents are split into overlapping chunks, and the application supports formats including PDF, DOCX, text, HTML, JSON, and CSV.
+
+To reduce unsupported claims, the Analyst selects indexed excerpts, and the application copies the original text. Unknown evidence IDs are rejected. When relevant evidence is missing, the system returns an insufficient-evidence result instead of inventing an answer. A quotation proves source support, but it does not guarantee that the source itself is correct.
+
+[Show the architecture and validation sections]
+
+The application stores session context, reports, and approval records. High-impact requests require a separate human reviewer before approval. Agent traces record latency, token usage, and failures, and bounded retries and a fallback model handle model or tool errors.
+
+Fourteen automated tests passed. A live multi-source request completed in about fourteen and a half seconds, and two concurrent local requests completed in about three seconds each. These are measured checks, not a guarantee for every workload. Distributed scaling and stronger factuality benchmarking remain future improvements.
+
+The complete source code and setup instructions are available in the public GitHub repository. Private application keys, local databases, and model files are excluded. Thank you for reviewing my project.

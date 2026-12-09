@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/
+*.pyc
+.env.*
+!.env.example
+.firebase/
+*debug.log*
+.DS_Store
+*.pem
+*.key
+*service-account*.json
+*credentials*.json

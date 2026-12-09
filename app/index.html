@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Desk</title>
+<style>body{font:16px system-ui;background:#101921;color:#e4edef;max-width:960px;margin:50px auto;padding:24px}h1{font-size:42px}input,textarea,button{font:inherit;padding:12px;border-radius:7px;border:1px solid #527074;background:#1b2c36;color:inherit}textarea{display:block;width:95%;margin:18px 0}button{background:#216d62;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172832;padding:20px}label{display:inline-block;margin:12px 0}small{color:#adc7cc}</style>
+<small>LOCAL MODELS · EVIDENCE FIRST</small><h1>Research & Decision Desk</h1><p>Research a question, inspect its evidence, and review the agent trace.</p>
+<label>API key <input id="key" type="password" autocomplete="off"></label><p><input id="file" type="file" accept=".pdf,.docx,.txt,.md,.html,.json,.csv,.tsv"><button id="upload">Add document</button></p>
+<textarea id="question" rows="4" placeholder="What should we know before making this decision?"></textarea><label><input id="impact" type="checkbox"> High-impact decision — requires reviewer approval</label><br><button id="run">Research question</button><p id="status" role="status"></p><section id="report"></section><details><summary>Structured report and agent trace</summary><pre id="out">Your structured report will appear here.</pre></details><hr><h2>Human review</h2><p>Use the report ID from the result and the separate reviewer key to approve or reject a pending decision.</p><input id="rid" placeholder="Report ID"><input id="reviewer" type="password" placeholder="Reviewer key" autocomplete="off"><input id="actor" placeholder="Your name"><button id="approve">Approve</button> <button id="reject">Reject</button>
+<script>
+let session=crypto.randomUUID();
+const el=id=>document.getElementById(id);
+async function call(path,body,upload=false){const r=await fetch(path,{method:'POST',headers:{'X-API-Key':el('key').value,...(upload?{}:{'Content-Type':'application/json'})},body:upload?body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(JSON.stringify(data));return data;}
+el('upload').onclick=async()=>{try{const f=el('file').files[0];if(!f)throw Error('Select a document');const form=new FormData();form.append('file',f);el('status').textContent='Indexing document…';el('status').textContent=JSON.stringify(await call('/documents',form,true));}catch(e){el('status').textContent=e.message;}};
+el('run').onclick=async()=>{el('run').disabled=true;el('status').textContent='Agents are researching…';try{const data=await call('/research',{question:el('question').value,session_id:session,high_impact:el('impact').checked});el('out').textContent=JSON.stringify(data,null,2);render(data);el('rid').value=data.id;el('status').textContent=data.status+' · '+data.latency_ms+' ms';}catch(e){el('status').textContent=e.message;}finally{el('run').disabled=false;}};
+function render(data){
+ const box=el('report');box.replaceChildren();
+ const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;box.append(n);return n;};
+ add('h2','Evidence report');add('p','Status: '+data.status);add('p',data.recommendation||'No decision released.');
+ for(const claim of data.claims){add('blockquote',claim.text);const source=data.sources.find(s=>s.id===claim.evidence_id);if(source){const p=add('p','Source: '+source.title+' · '+source.url);if(/^https:\/\//.test(source.url)){const a=document.createElement('a');a.href=source.url;a.textContent=' Open source';a.target='_blank';a.rel='noopener noreferrer';p.append(a);}}}
+ add('h3','Limitations');for(const item of data.limitations)add('p',item);
+}
+async function review(decision){try{const r=await fetch('/reports/'+encodeURIComponent(el('rid').value)+'/approval',{method:'POST',headers:{'Content-Type':'application/json','X-Reviewer-Key':el('reviewer').value},body:JSON.stringify({actor:el('actor').value,decision})});const data=await r.json();if(!r.ok)throw Error(JSON.stringify(data));render(data);el('out').textContent=JSON.stringify(data,null,2);el('status').textContent=data.status;}catch(e){el('status').textContent=e.message;}}
+el('approve').onclick=()=>review('approved');el('reject').onclick=()=>review('rejected');
+</script></html>
